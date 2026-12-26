@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Privacy Policy — Franco Kernel Manager</title>
+  <link rel="canonical" href="https://franciscoandroid.com/franco-kernel-manager/privacy">
   <style>
     :root {
       --bg: #ffffff;
@@ -56,6 +57,16 @@
       padding: 0.1rem 0.35rem;
       border-radius: 4px;
     }
+    .canonical-banner {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: 8px;
+      padding: 0.75rem 1rem;
+      margin: 0 0 1.25rem;
+      font-size: 0.94rem;
+    }
+    .canonical-banner p { margin: 0; }
     .meta {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -93,20 +104,28 @@
 </head>
 <body>
   <main>
+    <div class="canonical-banner">
+      <p><strong>Canonical policy:</strong> The authoritative version of this privacy policy lives at <a href="https://franciscoandroid.com/franco-kernel-manager/privacy">https://franciscoandroid.com/franco-kernel-manager/privacy</a>. This page is a synchronized mirror hosted alongside the public issue tracker.</p>
+    </div>
+
     <h1>Privacy Policy: Franco Kernel Manager</h1>
 
     <div class="meta">
       <p><strong>App:</strong> Franco Kernel Manager (<code>com.franco.kernel</code>)</p>
       <p><strong>Developer:</strong> Francisco Franco</p>
       <p><strong>Privacy contact:</strong> <a href="mailto:franciscofranco.1990@gmail.com">franciscofranco.1990@gmail.com</a></p>
-      <p><strong>Policy URL:</strong> <a href="https://franciscofranco.github.io/FK-Kernel-Manager-IssuesAndFeatureRequest/privacy-policy.html">https://franciscofranco.github.io/FK-Kernel-Manager-IssuesAndFeatureRequest/privacy-policy.html</a></p>
+      <p><strong>Policy URL:</strong> <a href="https://franciscoandroid.com/franco-kernel-manager/privacy">https://franciscoandroid.com/franco-kernel-manager/privacy</a></p>
       <p><strong>Date of this version:</strong> December 26, 2026</p>
     </div>
 
     <p>This policy is for the Android app Franco Kernel Manager (<code>com.franco.kernel</code>).</p>
 
     <h2>Short version</h2>
-    <p>The app has no account, no ads, and no analytics. The developer has no server for this app and receives no data from it. The app connects to the internet only to reach web addresses that you add or tap.</p>
+    <p><strong>For version 8.0 (coming soon):</strong> The app has no account, no ads, no analytics, and no crash SDKs. The developer has no server for this app and receives no data from it. The app connects to the internet only to reach web addresses that you add or tap.</p>
+
+    <h2>Version 7.0.48 (current Google Play release)</h2>
+    <p>Version <code>7.0.48</code> is the legacy release currently live on Google Play. It has no account and no ads, and it does not upload your kernel settings, profiles, or battery history to a developer server. However, <strong><code>7.0.48</code> includes Firebase Crashlytics</strong> for crash reporting. <strong>Version 8.0 (coming soon) removes Firebase Crashlytics completely</strong> and relies only on Google Play Store crash reporting.</p>
+    <p>The sections below describe the behavior and architecture of <strong>version 8.0 (coming soon)</strong>.</p>
 
     <h2>Data that stays on your phone</h2>
     <p>The app reads this data to do its work. The app does not send it to the developer or to another company.</p>
@@ -142,7 +161,7 @@
           </tr>
           <tr>
             <td>App in front, when the frames-per-second row is on in the performance monitor</td>
-            <td>To measure that app. Only with root and after you start the monitor.</td>
+            <td>To measure that app. Only with root or optional Shizuku, and after you start the monitor.</td>
             <td>In memory</td>
           </tr>
           <tr>
@@ -202,8 +221,8 @@
             <td>The app that you choose</td>
           </tr>
           <tr>
-            <td>You export a settings backup, partition backup, or kernel log via Android's document picker</td>
-            <td>That file</td>
+            <td>You export a settings backup (<code>fkm_settings_backup.json</code>) via Android's document picker (SAF)</td>
+            <td>That JSON file only. Partition backups stay in the app folder (copy them off-device with <code>adb pull</code>), and kernel logs save to <code>&lt;external files&gt;/dmesg_logs/dmesg-&lt;date&gt;.log</code> without a folder picker.</td>
             <td>Only the app or folder that you choose</td>
           </tr>
           <tr>
@@ -229,8 +248,21 @@
     <p>For a user who does not want the accessibility service, the app can read Android usage events each second while the screen is on, for the same purpose. It does this only after you accept the disclosure in the app and give usage access in Android Settings. It sends nothing off the phone.</p>
 
     <h2>Optional Shizuku integration</h2>
-    <p>If you do not have root access, you can optionally install and grant permission to Shizuku (<code>moe.shizuku.privileged.api</code>) so the app can run strictly read-only local diagnostic commands on your device (currently used for battery statistics, UID-to-package lookup, read-only <code>/proc</code> and <code>/sys</code> monitoring, process list, and the CPU temperature tile). The app declares a <code>&lt;queries&gt;</code> entry for <code>moe.shizuku.privileged.api</code> and the <code>rikka.shizuku.ShizukuProvider</code> provider (guarded by <code>android.permission.INTERACT_ACROSS_USERS_FULL</code>).</p>
-    <p>The Shizuku helper runs commands directly without a shell interpreter and accepts only an explicit read-only allowlist: <code>dumpsys batterystats</code>, <code>pm list packages</code>, <code>getprop</code>, <code>uname</code>, <code>cat</code> on <code>/proc/</code> and <code>/sys/</code> paths (blocking sensitive <code>/proc/{self,thread-self,&lt;pid&gt;}</code> entries <code>root</code>, <code>cwd</code>, <code>exe</code>, <code>fd</code>, <code>fdinfo</code>, <code>map_files</code>, <code>environ</code>, <code>mem</code>, <code>maps</code>, <code>pagemap</code>, <code>syscall</code>, <code>attr</code>, and <code>ns</code>, including under <code>task/&lt;tid&gt;</code>, as well as <code>/sys/kernel/debug</code> and <code>/sys/firmware</code>), <code>ps</code>, <code>df</code>, and <code>logcat -d</code>. It has no write capability, no telemetry, and sends nothing off your device.</p>
+    <p>If you do not have root access, you can optionally install and grant permission to Shizuku (<code>moe.shizuku.privileged.api</code>) so the app can run strictly read-only local diagnostic commands on your device (used for battery statistics, UID-to-package lookup, read-only <code>/proc</code> and <code>/sys</code> monitoring, process list, PerfMon overlay including FPS via <code>dumpsys</code>, and the CPU temperature Quick Settings tile). The app declares a <code>&lt;queries&gt;</code> entry for <code>moe.shizuku.privileged.api</code> and the <code>rikka.shizuku.ShizukuProvider</code> provider (guarded by <code>android.permission.INTERACT_ACROSS_USERS_FULL</code>).</p>
+    <p>The Shizuku helper runs commands directly without a shell interpreter and accepts only an explicit <strong>10-executable read-only allowlist</strong>:</p>
+    <ul>
+      <li><code>dumpsys</code> — restricted to <code>batterystats</code> (with <code>--charged</code>, <code>--checkin</code>, or <code>--unplugged</code>), <code>activity activities</code>, <code>window</code>, <code>power</code>, <code>SurfaceFlinger --list</code> / <code>--latency</code>, and <code>gfxinfo &lt;pkg&gt; framestats</code></li>
+      <li><code>pm</code> (<code>pm list packages</code>)</li>
+      <li><code>getprop</code></li>
+      <li><code>uname</code></li>
+      <li><code>cat</code> on <code>/proc/</code> and <code>/sys/</code> paths — blocking <code>/proc/kmsg</code>, <code>/sys/kernel/debug</code>, <code>/sys/kernel/tracing</code>, <code>/sys/firmware</code>, and sensitive <code>/proc/{self,thread-self,&lt;pid&gt;}</code> segments <code>root</code>, <code>cwd</code>, <code>exe</code>, <code>fd</code>, <code>fdinfo</code>, <code>map_files</code>, <code>environ</code>, <code>mem</code>, <code>maps</code>, <code>pagemap</code>, <code>syscall</code>, <code>attr</code>, and <code>ns</code> (including under <code>task/&lt;tid&gt;</code>); <code>cmdline</code> is <strong>not</strong> blocked</li>
+      <li><code>test -e</code></li>
+      <li><code>ls -1</code></li>
+      <li><code>ps</code></li>
+      <li><code>df</code></li>
+      <li><code>logcat -d</code> (<code>dmesg</code> and <code>pstore</code> crash logs require root)</li>
+    </ul>
+    <p>It has no write capability, no telemetry, and sends nothing off your device.</p>
 
     <h2>Root</h2>
     <p>Most features need root access, which you set up and grant yourself. With root, the app can change kernel and system settings, and it can write partitions when you ask for a flash or a restore. The app does not root your phone.</p>
@@ -239,13 +271,13 @@
     <p>The app is a tool for advanced users. It is not made for children.</p>
 
     <h2>Sale and sharing</h2>
-    <p>The developer does not sell data. The developer does not share data with other companies, because the developer does not receive it.</p>
+    <p>The developer does not sell data. In version 8.0 (coming soon), the developer does not share data with other companies because the developer receives none; live version 7.0.48 uses Firebase Crashlytics solely for crash reporting, as noted above.</p>
 
     <h2>Security</h2>
     <p>Data on the phone stays in the private storage of the app or in its app folder on your phone. Android backup of app data is off. Web requests use HTTPS.</p>
 
     <h2>Keep and delete</h2>
-    <p>The developer holds no data from the app, so the developer has nothing to delete, other than a mail that you send. A mail stays until you ask for its removal at the contact above.</p>
+    <p>In version 8.0 (coming soon), the developer holds no data from the app and has nothing to delete, other than a mail that you send. In live version 7.0.48, crash reports are handled by Firebase Crashlytics. A mail stays until you ask for its removal at the contact above.</p>
     <p>To delete data on your phone: clear the storage of the app in Android Settings, or uninstall the app. Backups in the app folder go away with the app.</p>
 
     <h2>Changes</h2>
@@ -255,7 +287,7 @@
     <p>Francisco Franco<br><a href="mailto:franciscofranco.1990@gmail.com">franciscofranco.1990@gmail.com</a></p>
 
     <footer>
-      <p>Franco Kernel Manager (<code>com.franco.kernel</code>) — Privacy Policy</p>
+      <p>Franco Kernel Manager (<code>com.franco.kernel</code>) — Privacy Policy (<a href="https://franciscoandroid.com/franco-kernel-manager/privacy">canonical version</a>)</p>
     </footer>
   </main>
 </body>
