@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy Policy — Franco Kernel Manager</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #f5f7fa;
+      --text: #1a1c1e;
+      --muted: #4b5563;
+      --border: #d8dee6;
+      --accent: #1d4ed8;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #111318;
+        --surface: #1b1f27;
+        --text: #e3e7ee;
+        --muted: #9aa3b2;
+        --border: #2e3440;
+        --accent: #93b4ff;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 2rem 1rem 4rem;
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.6;
+    }
+    main {
+      max-width: 820px;
+      margin: 0 auto;
+    }
+    h1 {
+      font-size: 1.9rem;
+      margin: 0 0 0.75rem;
+      line-height: 1.25;
+    }
+    h2 {
+      font-size: 1.25rem;
+      margin: 2rem 0 0.6rem;
+      padding-top: 0.75rem;
+      border-top: 1px solid var(--border);
+    }
+    p, li { margin: 0.5rem 0; }
+    a { color: var(--accent); }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.9em;
+      background: var(--surface);
+      padding: 0.1rem 0.35rem;
+      border-radius: 4px;
+    }
+    .meta {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.9rem 1.1rem;
+      margin: 1rem 0 1.5rem;
+      font-size: 0.95rem;
+    }
+    .meta p { margin: 0.2rem 0; }
+    .table-wrap {
+      overflow-x: auto;
+      margin: 0.9rem 0 1.2rem;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.94rem;
+    }
+    th, td {
+      text-align: left;
+      vertical-align: top;
+      padding: 0.65rem 0.75rem;
+      border: 1px solid var(--border);
+    }
+    th {
+      background: var(--surface);
+      font-weight: 600;
+    }
+    footer {
+      margin-top: 2.5rem;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Privacy Policy: Franco Kernel Manager</h1>
+
+    <div class="meta">
+      <p><strong>App:</strong> Franco Kernel Manager (<code>com.franco.kernel</code>)</p>
+      <p><strong>Developer:</strong> Francisco Franco</p>
+      <p><strong>Privacy contact:</strong> <a href="mailto:franciscofranco.1990@gmail.com">franciscofranco.1990@gmail.com</a></p>
+      <p><strong>Policy URL:</strong> <a href="https://franciscofranco.github.io/FK-Kernel-Manager-IssuesAndFeatureRequest/privacy-policy.html">https://franciscofranco.github.io/FK-Kernel-Manager-IssuesAndFeatureRequest/privacy-policy.html</a></p>
+      <p><strong>Date of this version:</strong> December 26, 2026</p>
+    </div>
+
+    <p>This policy is for the Android app Franco Kernel Manager (<code>com.franco.kernel</code>).</p>
+
+    <h2>Short version</h2>
+    <p>The app has no account, no ads, and no analytics. The developer has no server for this app and receives no data from it. The app connects to the internet only to reach web addresses that you add or tap.</p>
+
+    <h2>Data that stays on your phone</h2>
+    <p>The app reads this data to do its work. The app does not send it to the developer or to another company.</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Data</th>
+            <th>Why</th>
+            <th>Where it stays</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Package name and activity name of the app in front</td>
+            <td>To apply your per-app profile and to end it when you leave that app. Only after you accept the disclosure in the app.</td>
+            <td>In memory</td>
+          </tr>
+          <tr>
+            <td>The apps that you assign to a profile, and your profiles</td>
+            <td>To know which profile belongs to which app</td>
+            <td>App storage</td>
+          </tr>
+          <tr>
+            <td>List of apps with a launcher icon</td>
+            <td>To show the Per-app profiles list</td>
+            <td>In memory</td>
+          </tr>
+          <tr>
+            <td>Battery use for each app, and the list of packages</td>
+            <td>To show battery statistics. Only with root, through optional Shizuku, or after you give the permission by adb.</td>
+            <td>In memory</td>
+          </tr>
+          <tr>
+            <td>App in front, when the frames-per-second row is on in the performance monitor</td>
+            <td>To measure that app. Only with root and after you start the monitor.</td>
+            <td>In memory</td>
+          </tr>
+          <tr>
+            <td>Battery level, charge current, screen on and off times, and Smart Charging settings/state</td>
+            <td>To show the Battery monitor and manage optional Smart Charging controls</td>
+            <td>App storage</td>
+          </tr>
+          <tr>
+            <td>Light sensor value</td>
+            <td>To turn high brightness on and off, if you turn on Auto</td>
+            <td>In memory</td>
+          </tr>
+          <tr>
+            <td>CPU, GPU, memory, kernel, process, and wakelock values</td>
+            <td>To show and change kernel settings</td>
+            <td>In memory. Values that you choose to apply at boot stay in app storage.</td>
+          </tr>
+          <tr>
+            <td>Kernel log, previous-boot crash logs (<code>pstore</code>/<code>ramoops</code>/<code>last_kmsg</code>), and process list</td>
+            <td>To show them when you open those screens</td>
+            <td>In memory</td>
+          </tr>
+          <tr>
+            <td>Partition backups, flash logs, and settings backups</td>
+            <td>You ask for them. They hold images and values of your phone.</td>
+            <td>App storage on this phone</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p>The Per-app features set Wi-Fi, location mode, and battery saver only as you choose in a profile. The app reads whether location is on. It does not read your location.</p>
+
+    <h2>Data that leaves your phone, and only by your action</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>When</th>
+            <th>What goes</th>
+            <th>To whom</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>You add a kernel link, open a changelog, or download a kernel</td>
+            <td>The web request. It holds the address, your IP address (as for any web request), and this text: app version, Android version, and device code name, for example <code>FKM/8.0.0 Android/12 (blueline)</code>.</td>
+            <td>The server of that link. You choose it. The developer does not run or control it.</td>
+          </tr>
+          <tr>
+            <td>You turn on the daily check for new kernels</td>
+            <td>The same request, for the kernel links that you added, about once a day</td>
+            <td>The same servers</td>
+          </tr>
+          <tr>
+            <td>You tap Share on a governor profile, a script, a kernel JSON file, or a Battery monitor report</td>
+            <td>That text or file</td>
+            <td>The app that you choose</td>
+          </tr>
+          <tr>
+            <td>You export a settings backup, partition backup, or kernel log via Android's document picker</td>
+            <td>That file</td>
+            <td>Only the app or folder that you choose</td>
+          </tr>
+          <tr>
+            <td>You tap Send feedback</td>
+            <td>The text that you write</td>
+            <td>Your mail app, and then the developer. The developer uses it to reply.</td>
+          </tr>
+          <tr>
+            <td>You rate the app from the in-app prompt</td>
+            <td>Your rating and review</td>
+            <td>Google Play, under the Google Play terms</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p>All kernel requests use HTTPS. The app refuses a redirect from HTTPS to HTTP.</p>
+    <p>Links on the Info screen open in your browser. That site has its own policy.</p>
+
+    <h2>Accessibility service</h2>
+    <p>The app uses the Android accessibility service only to find the app in front for Per-app profiles. It reads the package name and the activity name of a window. It does not read the content of the screen, what you type, or your passwords. It sends nothing off the phone. It does nothing until you accept the disclosure in the app. You can turn it off at any time in Android Settings.</p>
+
+    <h2>Usage access</h2>
+    <p>For a user who does not want the accessibility service, the app can read Android usage events each second while the screen is on, for the same purpose. It does this only after you accept the disclosure in the app and give usage access in Android Settings. It sends nothing off the phone.</p>
+
+    <h2>Optional Shizuku integration</h2>
+    <p>If you do not have root access, you can optionally install and grant permission to Shizuku (<code>moe.shizuku.privileged.api</code>) so the app can run strictly read-only local diagnostic commands on your device (currently used for battery statistics, UID-to-package lookup, read-only <code>/proc</code> and <code>/sys</code> monitoring, process list, and the CPU temperature tile). The app declares a <code>&lt;queries&gt;</code> entry for <code>moe.shizuku.privileged.api</code> and the <code>rikka.shizuku.ShizukuProvider</code> provider (guarded by <code>android.permission.INTERACT_ACROSS_USERS_FULL</code>).</p>
+    <p>The Shizuku helper runs commands directly without a shell interpreter and accepts only an explicit read-only allowlist: <code>dumpsys batterystats</code>, <code>pm list packages</code>, <code>getprop</code>, <code>uname</code>, <code>cat</code> on <code>/proc/</code> and <code>/sys/</code> paths (blocking sensitive <code>/proc/{self,thread-self,&lt;pid&gt;}</code> entries <code>root</code>, <code>cwd</code>, <code>exe</code>, <code>fd</code>, <code>fdinfo</code>, <code>map_files</code>, <code>environ</code>, <code>mem</code>, <code>maps</code>, <code>pagemap</code>, <code>syscall</code>, <code>attr</code>, and <code>ns</code>, including under <code>task/&lt;tid&gt;</code>, as well as <code>/sys/kernel/debug</code> and <code>/sys/firmware</code>), <code>ps</code>, <code>df</code>, and <code>logcat -d</code>. It has no write capability, no telemetry, and sends nothing off your device.</p>
+
+    <h2>Root</h2>
+    <p>Most features need root access, which you set up and grant yourself. With root, the app can change kernel and system settings, and it can write partitions when you ask for a flash or a restore. The app does not root your phone.</p>
+
+    <h2>Children</h2>
+    <p>The app is a tool for advanced users. It is not made for children.</p>
+
+    <h2>Sale and sharing</h2>
+    <p>The developer does not sell data. The developer does not share data with other companies, because the developer does not receive it.</p>
+
+    <h2>Security</h2>
+    <p>Data on the phone stays in the private storage of the app or in its app folder on your phone. Android backup of app data is off. Web requests use HTTPS.</p>
+
+    <h2>Keep and delete</h2>
+    <p>The developer holds no data from the app, so the developer has nothing to delete, other than a mail that you send. A mail stays until you ask for its removal at the contact above.</p>
+    <p>To delete data on your phone: clear the storage of the app in Android Settings, or uninstall the app. Backups in the app folder go away with the app.</p>
+
+    <h2>Changes</h2>
+    <p>A new version of this policy has a new date on this page.</p>
+
+    <h2>Contact</h2>
+    <p>Francisco Franco<br><a href="mailto:franciscofranco.1990@gmail.com">franciscofranco.1990@gmail.com</a></p>
+
+    <footer>
+      <p>Franco Kernel Manager (<code>com.franco.kernel</code>) — Privacy Policy</p>
+    </footer>
+  </main>
+</body>
+</html>
