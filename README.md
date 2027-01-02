@@ -1,11 +1,12 @@
 # Franco Kernel Manager — Issues & Feature Requests
 
-Public issue tracker and feature-request repository for **Franco Kernel Manager** (`com.franco.kernel`).
+Official public issue tracker and feature-request repository for **Franco Kernel Manager 8.0** (`com.franco.kernel`).
 
 ## Links
 
 - **Google Play:** [Franco Kernel Manager on Google Play](https://play.google.com/store/apps/details?id=com.franco.kernel)
-- **Official Site:** [franciscoandroid.com/franco-kernel-manager](https://franciscoandroid.com/franco-kernel-manager)
+- **Official Site & Guides:** [franciscoandroid.com/franco-kernel-manager](https://franciscoandroid.com/franco-kernel-manager)
+- **What's New in 8.0:** [Franco Kernel Manager 8.0 Walkthrough & Migration Guide](https://franciscoandroid.com/articles/franco-kernel-manager-8-0)
 - **8.0 Changelog:** [Franco Kernel Manager 8.0 Changelog](https://franciscoandroid.com/franco-kernel-manager/changelog)
 - **Privacy Policy:** [franciscoandroid.com/franco-kernel-manager/privacy](https://franciscoandroid.com/franco-kernel-manager/privacy) (repo mirror: [`PRIVACY_POLICY.md`](PRIVACY_POLICY.md))
 
@@ -26,8 +27,9 @@ Public issue tracker and feature-request repository for **Franco Kernel Manager*
 
 ## Reporting a Path or Bug
 
-When opening an issue for a missing sysfs path, wrong reading, or bug, please include:
+When opening an issue for a missing sysfs path, wrong reading, or bug in **8.0+**, please include:
 
+- **FKM version:** app version from Settings (e.g., `8.0.0`)
 - **Device:** manufacturer, model, and codename
 - **SoC:** chipset / platform
 - **Android version:** OS version and ROM
